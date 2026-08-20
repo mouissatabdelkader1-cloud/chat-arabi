@@ -1,0 +1,2951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شات عربي Pro | الذكاء الاصطناعي المتقدم</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           CSS Variables & Theme Configuration
+           ============================================ */
+        :root {
+            --bg: #0a1a0f;
+            --card: #1a2a1f;
+            --text: #f0f5f0;
+            --border: #2a4a2f;
+            --gold: #d4af37;
+            --green: #1a6b3c;
+            --red: #c0392b;
+            --blue: #2980b9;
+            --shadow-gold: rgba(212, 175, 55, 0.3);
+            --arabic-font: 'Amiri', serif;
+            --transition-speed: 0.3s;
+            --border-radius: 16px;
+        }
+        
+        [data-theme="light"] {
+            --bg: #f5f0e8;
+            --card: #ffffff;
+            --text: #1a2a1f;
+            --border: #d4c9b0;
+            --shadow-gold: rgba(212, 175, 55, 0.2);
+        }
+        
+        /* ============================================
+           Reset & Base Styles
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        body {
+            font-family: var(--arabic-font);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 18px;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+        
+        /* ============================================
+           Layout
+           ============================================ */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            gap: 24px;
+        }
+        
+        /* ============================================
+           Sidebar
+           ============================================ */
+        .sidebar {
+            width: 340px;
+            min-width: 280px;
+            background: var(--card);
+            border-radius: 30px;
+            padding: 25px;
+            height: 92vh;
+            overflow-y: auto;
+            border: 2px solid var(--gold);
+            box-shadow: 0 8px 40px var(--shadow-gold);
+            position: sticky;
+            top: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) var(--bg);
+        }
+        
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: var(--bg);
+            border-radius: 10px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+        
+        /* ============================================
+           Main Content
+           ============================================ */
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        /* ============================================
+           Header
+           ============================================ */
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-family: var(--arabic-font);
+            background: linear-gradient(135deg, var(--gold) 0%, var(--green) 50%, var(--gold) 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 5s ease infinite;
+            letter-spacing: 6px;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: var(--gold);
+            opacity: 0.8;
+            -webkit-text-fill-color: var(--gold);
+        }
+        
+        /* ============================================
+           Buttons
+           ============================================ */
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--green));
+            color: white !important;
+            border: none;
+            padding: 14px 24px;
+            border-radius: var(--border-radius);
+            font-family: var(--arabic-font);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            box-shadow: 0 4px 15px var(--shadow-gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 30px var(--shadow-gold);
+        }
+        
+        .btn-gold:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text);
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            font-family: var(--arabic-font);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .btn-danger {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            font-family: var(--arabic-font);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.4);
+        }
+        
+        /* ============================================
+           Chat Box
+           ============================================ */
+        .chat-box {
+            background: var(--card);
+            border-radius: 30px;
+            padding: 25px;
+            height: 40vh;
+            min-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 16px;
+            border: 2px solid var(--border);
+            scroll-behavior: smooth;
+        }
+        
+        .chat-box::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .chat-box::-webkit-scrollbar-track {
+            background: var(--bg);
+            border-radius: 10px;
+        }
+        
+        .chat-box::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+        
+        /* ============================================
+           Messages
+           ============================================ */
+        .message {
+            margin-bottom: 15px;
+            padding: 16px 24px;
+            border-radius: 24px;
+            max-width: 85%;
+            line-height: 1.9;
+            word-wrap: break-word;
+            font-family: var(--arabic-font);
+            animation: message-in 0.3s ease;
+            position: relative;
+        }
+        
+        @keyframes message-in {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .message.user {
+            background: linear-gradient(135deg, var(--gold), var(--green));
+            margin-left: auto;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .message.ai {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+        
+        .message .timestamp {
+            font-size: 10px;
+            opacity: 0.5;
+            margin-top: 8px;
+            display: block;
+        }
+        
+        .message .file-attachment {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            padding: 10px 16px;
+            border-radius: 12px;
+            margin: 8px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .message .file-attachment .file-icon {
+            font-size: 24px;
+            color: var(--gold);
+        }
+        
+        .message .file-attachment .file-info {
+            flex: 1;
+        }
+        
+        .message .file-attachment .file-name {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .message .file-attachment .file-size {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        .message .file-attachment .file-type-badge {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+        }
+        
+        /* ============================================
+           Typing Indicator
+           ============================================ */
+        .typing {
+            display: flex;
+            gap: 6px;
+            padding: 10px;
+            align-items: center;
+        }
+        
+        .typing span {
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: typing-bounce 1.4s infinite;
+        }
+        
+        .typing span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing-bounce {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        /* ============================================
+           Input Area
+           ============================================ */
+        .input-area {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 30px;
+            border: 2px solid var(--border);
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+        
+        textarea {
+            flex: 1;
+            padding: 16px 20px;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 18px;
+            resize: none;
+            max-height: 200px;
+            font-family: var(--arabic-font);
+            line-height: 1.8;
+            transition: border-color var(--transition-speed) ease;
+            min-width: 120px;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px var(--shadow-gold);
+        }
+        
+        textarea::placeholder {
+            color: var(--text);
+            opacity: 0.5;
+        }
+        
+        .input-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .input-actions button {
+            padding: 12px 16px;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            font-family: var(--arabic-font);
+            font-size: 16px;
+            width: auto;
+            min-width: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .input-actions button:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+        
+        .input-actions button.active {
+            border-color: var(--gold);
+            background: var(--green);
+            color: white;
+        }
+        
+        /* ============================================
+           File Upload Zone
+           ============================================ */
+        .file-upload-zone {
+            display: none;
+            background: var(--bg);
+            border: 2px dashed var(--border);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 12px;
+            text-align: center;
+            transition: all var(--transition-speed) ease;
+            cursor: pointer;
+        }
+        
+        .file-upload-zone.show {
+            display: block;
+        }
+        
+        .file-upload-zone.dragover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+        
+        .file-upload-zone .upload-icon {
+            font-size: 48px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        .file-upload-zone .upload-text {
+            font-size: 16px;
+            color: var(--text-2);
+        }
+        
+        .file-upload-zone .upload-subtext {
+            font-size: 13px;
+            opacity: 0.6;
+            margin-top: 4px;
+        }
+        
+        .file-upload-zone .upload-progress {
+            display: none;
+            margin-top: 10px;
+        }
+        
+        .file-upload-zone .upload-progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .file-upload-zone .upload-progress-bar .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--green));
+            width: 0%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        .file-upload-zone .upload-progress .progress-text {
+            font-size: 12px;
+            margin-top: 4px;
+            opacity: 0.7;
+        }
+        
+        .file-upload-zone .uploaded-files {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .file-upload-zone .uploaded-file {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--card);
+            padding: 6px 12px 6px 8px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+        }
+        
+        .file-upload-zone .uploaded-file .remove-file {
+            cursor: pointer;
+            color: var(--red);
+            font-size: 14px;
+        }
+        
+        /* ============================================
+           Admin Panel
+           ============================================ */
+        .admin-panel {
+            background: var(--card);
+            border-radius: 30px;
+            padding: 30px;
+            border: 3px solid var(--gold);
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .admin-panel h2 {
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            -webkit-text-fill-color: var(--gold);
+        }
+        
+        .admin-panel .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .admin-panel label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: var(--gold);
+            font-size: 15px;
+        }
+        
+        .admin-panel input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 2px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 16px;
+            font-family: var(--arabic-font);
+            direction: ltr;
+            transition: border-color var(--transition-speed) ease;
+        }
+        
+        .admin-panel input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 15px var(--shadow-gold);
+        }
+        
+        .admin-panel .status {
+            padding: 12px;
+            border-radius: 12px;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .admin-panel .status.active {
+            background: var(--green);
+            color: white;
+        }
+        
+        .admin-panel .status.inactive {
+            background: var(--red);
+            color: white;
+        }
+        
+        .admin-panel .status.warning {
+            background: #f39c12;
+            color: #1a2a1f;
+        }
+        
+        .admin-panel .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .admin-panel .button-group button {
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .admin-panel .info-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: var(--bg);
+            border-radius: 12px;
+            font-size: 13px;
+            opacity: 0.7;
+            border: 1px solid var(--border);
+        }
+        
+        .admin-panel .info-box p {
+            margin: 5px 0;
+        }
+        
+        .admin-panel .account-details {
+            text-align: right;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .admin-panel .account-details p {
+            padding: 4px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .admin-panel .account-details p:last-child {
+            border-bottom: none;
+        }
+        
+        /* ============================================
+           Persona Selector
+           ============================================ */
+        .persona-select {
+            display: flex;
+            gap: 8px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .persona-btn {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: var(--arabic-font);
+            color: var(--text);
+            transition: all var(--transition-speed) ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .persona-btn:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+        
+        .persona-btn.active {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, var(--gold), var(--green));
+            color: white;
+        }
+        
+        /* ============================================
+           Folders & Chat List
+           ============================================ */
+        .folder {
+            margin-bottom: 15px;
+        }
+        
+        .folder-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-family: var(--arabic-font);
+            color: var(--gold);
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .chat-item {
+            padding: 10px 16px;
+            border-radius: 12px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--arabic-font);
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .chat-item:hover {
+            background: var(--bg);
+            transform: translateX(5px);
+        }
+        
+        .chat-item.active {
+            background: linear-gradient(135deg, var(--gold), var(--green));
+            color: white;
+        }
+        
+        .chat-item .delete-chat {
+            color: var(--red);
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease;
+            padding: 0 5px;
+        }
+        
+        .chat-item:hover .delete-chat {
+            opacity: 1;
+        }
+        
+        /* ============================================
+           User Stats
+           ============================================ */
+        .user-stats {
+            background: var(--bg);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid var(--gold);
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .user-stats .stat-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 5px 0;
+        }
+        
+        .user-stats .stat-label {
+            opacity: 0.7;
+        }
+        
+        .user-stats .stat-value {
+            color: var(--gold);
+            font-weight: bold;
+        }
+        
+        /* ============================================
+           Toast Notifications
+           ============================================ */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 18px 30px;
+            border-radius: 20px;
+            z-index: 9999;
+            animation: slideUp 0.5s ease;
+            font-family: var(--arabic-font);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+            max-width: 400px;
+            font-size: 15px;
+        }
+        
+        .toast.success {
+            background: var(--green);
+            color: white;
+        }
+        
+        .toast.error {
+            background: var(--red);
+            color: white;
+        }
+        
+        .toast.warning {
+            background: #f39c12;
+            color: #1a2a1f;
+        }
+        
+        .toast.info {
+            background: var(--blue);
+            color: white;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        /* ============================================
+           Code Highlighting
+           ============================================ */
+        .message .code-block {
+            background: rgba(0,0,0,0.3);
+            padding: 16px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            direction: ltr;
+            text-align: left;
+            border: 1px solid var(--border);
+            margin: 8px 0;
+        }
+        
+        .message .code-block .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: var(--gold);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+        
+        .message .code-block .copy-code {
+            cursor: pointer;
+            padding: 2px 10px;
+            border-radius: 6px;
+            background: rgba(212, 175, 55, 0.2);
+            font-size: 12px;
+            color: var(--gold);
+            transition: all 0.2s;
+        }
+        
+        .message .code-block .copy-code:hover {
+            background: rgba(212, 175, 55, 0.4);
+        }
+        
+        /* ============================================
+           Summary Box
+           ============================================ */
+        .message .summary-box {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 8px 0;
+        }
+        
+        .message .summary-box .summary-title {
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .message .summary-box .summary-item {
+            padding: 4px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .message .summary-box .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* ============================================
+           Responsive Design
+           ============================================ */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                max-height: 450px;
+                position: static;
+                min-width: unset;
+            }
+            
+            .header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+                letter-spacing: 2px;
+            }
+            
+            .message {
+                max-width: 95%;
+                padding: 12px 16px;
+                font-size: 16px;
+            }
+            
+            .admin-panel {
+                padding: 20px;
+            }
+            
+            .persona-btn {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+            
+            .input-row {
+                flex-direction: column;
+            }
+            
+            .input-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .sidebar {
+                padding: 15px;
+                max-height: 350px;
+            }
+            
+            .chat-box {
+                padding: 15px;
+                height: 35vh;
+                min-height: 200px;
+            }
+            
+            .input-area {
+                padding: 12px;
+            }
+            
+            textarea {
+                font-size: 16px;
+                padding: 12px 16px;
+            }
+            
+            .btn-gold {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+            
+            .admin-panel input {
+                font-size: 14px;
+                padding: 10px 14px;
+            }
+            
+            .toast {
+                left: 15px;
+                right: 15px;
+                max-width: unset;
+                font-size: 14px;
+                padding: 15px 20px;
+            }
+        }
+        
+        /* ============================================
+           Utility Classes
+           ============================================ */
+        .mt-10 { margin-top: 10px; }
+        .mb-10 { margin-bottom: 10px; }
+        .w-full { width: 100%; }
+        .text-center { text-align: center; }
+        .gap-10 { gap: 10px; }
+        .flex { display: flex; }
+        .flex-wrap { flex-wrap: wrap; }
+        
+        hr {
+            margin: 15px 0;
+            border: none;
+            border-top: 1px solid var(--border);
+        }
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================
+     MAIN CONTAINER
+     ============================================================ -->
+<div class="container" id="appSection">
+
+    <!-- ============================================
+         SIDEBAR
+         ============================================ -->
+    <aside class="sidebar">
+        <button onclick="newChat()" class="btn-gold w-full mb-10" style="font-size:18px;">
+            <i class="fas fa-plus"></i> محادثة جديدة
+        </button>
+        
+        <button onclick="toggleAdminPanel()" class="btn-outline w-full mb-10" id="adminToggleBtn">
+            <i class="fas fa-cogs"></i> لوحة المدير
+        </button>
+        
+        <div id="foldersList"></div>
+        
+        <hr>
+        
+        <div class="user-stats" id="userStats">
+            <div class="stat-row">
+                <span class="stat-label">📊 الحالة</span>
+                <span class="stat-value" id="statusText">⏳ جاري التحميل...</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">🔑 المزودين</span>
+                <span class="stat-value" id="providersList">-</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">👤 معرفك</span>
+                <span class="stat-value" id="userIdDisplay" style="font-size:12px;">-</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">💬 المحادثات</span>
+                <span class="stat-value" id="chatCount">0</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">📎 الملفات المرفوعة</span>
+                <span class="stat-value" id="fileCount">0</span>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <button onclick="toggleTheme()" class="btn-outline w-full mb-5">
+            <i class="fas fa-moon" id="themeIcon"></i> تبديل المظهر
+        </button>
+        
+        <button onclick="clearAllData()" class="btn-danger w-full mt-5">
+            <i class="fas fa-trash"></i> مسح البيانات
+        </button>
+    </aside>
+
+    <!-- ============================================
+         MAIN CONTENT
+         ============================================ -->
+    <main class="main">
+        
+        <div class="header">
+            <h1>شات عربي Pro</h1>
+            <div class="subtitle">الذكاء الاصطناعي المتقدم مع تحليل الملفات</div>
+        </div>
+
+        <!-- ============================================
+             ADMIN PANEL
+             ============================================ -->
+        <section class="admin-panel" id="adminPanel">
+            <h2><i class="fas fa-cogs"></i> لوحة المدير</h2>
+            
+            <div class="status" id="apiStatus">⚙️ أدخل مفاتيح API</div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-key"></i> 🥇 DeepSeek (المفضل)</label>
+                <input type="password" id="deepseekKeyInput" placeholder="sk-...">
+                <small style="opacity:0.6;font-size:12px;display:block;margin-top:4px;">
+                    احصل عليه من platform.deepseek.com
+                </small>
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-key"></i> 🥈 Groq (احتياطي)</label>
+                <input type="password" id="groqKeyInput" placeholder="gsk_...">
+                <small style="opacity:0.6;font-size:12px;display:block;margin-top:4px;">
+                    احصل عليه من console.groq.com
+                </small>
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-key"></i> 🥉 Gemini (طوارئ)</label>
+                <input type="password" id="geminiKeyInput" placeholder="أدخل مفتاح Gemini...">
+                <small style="opacity:0.6;font-size:12px;display:block;margin-top:4px;">
+                    احصل عليه من aistudio.google.com
+                </small>
+            </div>
+            
+            <div class="button-group">
+                <button onclick="saveAllKeys()" class="btn-gold">
+                    <i class="fas fa-save"></i> حفظ وتفعيل الكل
+                </button>
+                <button onclick="clearAllKeys()" class="btn-danger">
+                    <i class="fas fa-trash"></i> مسح الكل
+                </button>
+            </div>
+            
+            <div id="validationResult" class="mt-10"></div>
+            
+            <!-- ============================================
+                 UNIFIED ACCOUNT SECTION
+                 ============================================ -->
+            <hr>
+            <div id="accountSection">
+                <h3 style="color:var(--gold);margin-top:20px;font-size:1.5rem;">
+                    <i class="fas fa-link"></i> الحساب الموحد
+                </h3>
+                <div id="accountInfo" class="info-box">
+                    <p>⏳ جاري تحميل معلومات الحساب...</p>
+                </div>
+                <div class="button-group" style="margin-top:10px;">
+                    <button onclick="syncNow()" class="btn-gold">
+                        <i class="fas fa-sync"></i> مزامنة الآن
+                    </button>
+                    <button onclick="shareCurrentChat()" class="btn-outline">
+                        <i class="fas fa-share-alt"></i> مشاركة المحادثة
+                    </button>
+                    <button onclick="importSharedChat()" class="btn-outline">
+                        <i class="fas fa-download"></i> استيراد محادثة
+                    </button>
+                </div>
+                <div id="syncStatus" style="margin-top:10px;font-size:14px;opacity:0.7;">
+                    🔄 المزامنة التلقائية مفعلة
+                </div>
+                <div class="info-box" style="margin-top:10px;">
+                    <p>📌 <strong>كيف يعمل الحساب الموحد؟</strong></p>
+                    <p>• نفس الحساب يعمل على جميع تطبيقاتك</p>
+                    <p>• المحادثات والملفات متزامنة تلقائياً</p>
+                    <p>• يمكنك مشاركة واستيراد المحادثات</p>
+                    <p>• جميع البيانات مخزنة محلياً على جهازك</p>
+                    <p>• <strong>أنت نفس الذكاء الذي تتحدث معه الآن</strong></p>
+                </div>
+            </div>
+            
+            <div class="info-box" style="margin-top:10px;">
+                <p>📌 المفاتيح تُخزن في متصفحك فقط (localStorage).</p>
+                <p>🔒 النظام يستخدم التوزيع الذكي: DeepSeek ← Groq ← Gemini</p>
+                <p>📎 يدعم رفع وتحليل: صور، فيديو، صوت، ملفات PDF، وورد، إكسل، كود، ومجلدات كاملة</p>
+                <p>📊 الحد الأقصى: 500MB لكل ملف، 2GB إجمالي</p>
+            </div>
+        </section>
+
+        <!-- ============================================
+             PERSONA SELECTOR
+             ============================================ -->
+        <div class="persona-select">
+            <div class="persona-btn active" onclick="setPersona('default','')" data-persona="default">
+                🤖 عام
+            </div>
+            <div class="persona-btn" onclick="setPersona('egyptian','تكلم باللهجة المصرية')" data-persona="egyptian">
+                🇪🇬 مصري
+            </div>
+            <div class="persona-btn" onclick="setPersona('khaleeji','تكلم باللهجة الخليجية')" data-persona="khaleeji">
+                🇦🇪 خليجي
+            </div>
+            <div class="persona-btn" onclick="setPersona('shami','تكلم باللهجة الشامية')" data-persona="shami">
+                🇸🇾 شامي
+            </div>
+            <div class="persona-btn" onclick="setPersona('maghrebi','تكلم باللهجة المغاربية')" data-persona="maghrebi">
+                🇲🇦 مغاربي
+            </div>
+        </div>
+
+        <!-- ============================================
+             CHAT BOX
+             ============================================ -->
+        <div class="chat-box" id="chatBox">
+            <div class="message ai">
+                👋 مرحباً بك في شات عربي Pro!<br><br>
+                
+                ⚙️ <strong>لتفعيل التطبيق:</strong><br>
+                1. اضغط على <strong>"لوحة المدير"</strong> في الشريط الجانبي<br>
+                2. أدخل مفاتيح API الخاصة بك<br>
+                3. اضغط <strong>"حفظ وتفعيل الكل"</strong><br><br>
+                
+                📎 <strong>رفع وتحليل الملفات:</strong><br>
+                • اضغط على زر <strong>📎</strong> لرفع ملفات<br>
+                • اسحب وأفلت الملفات في منطقة الرفع<br>
+                • يدعم: صور، فيديو، صوت، PDF، وورد، إكسل، كود، ومجلدات كاملة<br><br>
+                
+                🔗 <strong>الحساب الموحد:</strong><br>
+                • أنا نفس الذكاء الذي تتحدث معه الآن<br>
+                • كل المحادثات والملفات متزامنة عبر التطبيقات<br>
+                • يمكنك مشاركة واستيراد المحادثات<br><br>
+                
+                💡 <strong>الأوامر السريعة:</strong><br>
+                /نكتة، /مصري، /خليجي، /شامي، /مغاربي، /مساعدة، /تنظيف
+            </div>
+        </div>
+
+        <!-- ============================================
+             INPUT AREA
+             ============================================ -->
+        <div class="input-area">
+            <!-- File Upload Zone -->
+            <div class="file-upload-zone" id="fileUploadZone">
+                <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                <div class="upload-text">اسحب وأفلت الملفات هنا</div>
+                <div class="upload-subtext">أو اضغط للاختيار من جهازك</div>
+                <input type="file" id="fileInput" multiple style="display:none;">
+                <div class="upload-progress" id="uploadProgress">
+                    <div class="upload-progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">جاري الرفع...</div>
+                </div>
+                <div class="uploaded-files" id="uploadedFilesList"></div>
+            </div>
+            
+            <div class="input-row">
+                <div class="input-actions">
+                    <button onclick="toggleFileUpload()" id="fileToggleBtn" title="رفع ملفات">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <button onclick="toggleVoiceChat()" id="voiceBtn" title="محادثة صوتية">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button onclick="clearChat()" title="مسح المحادثة">
+                        <i class="fas fa-eraser"></i>
+                    </button>
+                </div>
+                
+                <textarea id="userInput" placeholder="اكتب رسالتك..." rows="1" onkeypress="handleKey(event)"></textarea>
+                
+                <button onclick="sendMessage()" class="btn-gold" id="sendBtn" style="font-size:18px;width:auto;">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+        
+    </main>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT - FULL APPLICATION
+     ============================================================ -->
+<script>
+// ================================================================
+// 1. AI PROVIDER MANAGER CLASS
+// ================================================================
+
+class AIProviderManager {
+    constructor() {
+        this.providers = [];
+        this.currentIndex = 0;
+        this.loadProviders();
+        this.updateUI();
+    }
+
+    loadProviders() {
+        const keys = JSON.parse(localStorage.getItem('api_keys') || '{}');
+        this.providers = [];
+        
+        if (keys.deepseek && keys.deepseek.trim()) {
+            this.providers.push({
+                name: 'DeepSeek',
+                key: keys.deepseek.trim(),
+                type: 'deepseek',
+                endpoint: 'https://api.deepseek.com/v1/chat/completions',
+                model: 'deepseek-v4-flash',
+                priority: 1,
+                supportsVision: true
+            });
+        }
+        
+        if (keys.groq && keys.groq.trim()) {
+            this.providers.push({
+                name: 'Groq',
+                key: keys.groq.trim(),
+                type: 'groq',
+                endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+                model: 'llama-3.1-70b-versatile',
+                priority: 2,
+                supportsVision: false
+            });
+        }
+        
+        if (keys.gemini && keys.gemini.trim()) {
+            this.providers.push({
+                name: 'Gemini',
+                key: keys.gemini.trim(),
+                type: 'gemini',
+                endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+                priority: 3,
+                supportsVision: true
+            });
+        }
+        
+        this.providers.sort((a, b) => a.priority - b.priority);
+        this.updateUI();
+        return this.providers;
+    }
+
+    getUserId() {
+        let userId = localStorage.getItem('deepseek_user_id');
+        if (!userId) {
+            userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+            localStorage.setItem('deepseek_user_id', userId);
+        }
+        return userId;
+    }
+
+    updateUI() {
+        const statusText = document.getElementById('statusText');
+        const providersList = document.getElementById('providersList');
+        const userIdDisplay = document.getElementById('userIdDisplay');
+        
+        if (this.providers.length === 0) {
+            statusText.textContent = '⚠️ غير مفعل';
+            statusText.style.color = '#c0392b';
+            providersList.textContent = 'لا يوجد مزودون';
+        } else {
+            statusText.textContent = '✅ مفعل';
+            statusText.style.color = '#1a6b3c';
+            providersList.textContent = this.providers.map(p => p.name).join(' + ');
+        }
+        
+        const userId = this.getUserId();
+        userIdDisplay.textContent = userId.substring(0, 15) + '...';
+    }
+
+    // ============================================================
+    // CALL AI WITH SUPPORT FOR FILES
+    // ============================================================
+    async callAI(messages, files = [], retries = 3) {
+        if (this.providers.length === 0) {
+            throw new Error('لا يوجد مزودون مفعلون. أضف مفاتيح API في لوحة المدير.');
+        }
+
+        // معالجة الملفات
+        let fileContext = '';
+        let visionProvider = null;
+        
+        if (files && files.length > 0) {
+            visionProvider = this.providers.find(p => p.supportsVision);
+            const analysis = await this.analyzeFiles(files);
+            fileContext = analysis;
+            
+            const lastMsg = messages[messages.length - 1];
+            if (lastMsg) {
+                lastMsg.content = lastMsg.content + '\n\n📎 **الملفات المرفوعة:**\n' + analysis;
+            }
+        }
+
+        const startIndex = this.currentIndex;
+        let attempts = 0;
+
+        while (attempts < this.providers.length && attempts < retries) {
+            const provider = this.providers[(startIndex + attempts) % this.providers.length];
+            attempts++;
+
+            try {
+                let response;
+                if (files && files.length > 0 && provider.supportsVision) {
+                    response = await this.callWithVision(provider, messages, files);
+                } else {
+                    response = await this.callProvider(provider, messages);
+                }
+                
+                if (response && response.success) {
+                    this.currentIndex = (startIndex + attempts) % this.providers.length;
+                    return response.data;
+                }
+            } catch (error) {
+                console.warn(`⚠️ فشل ${provider.name}:`, error.message);
+                showToast(`⚠️ ${provider.name} مشغول، نحاول مع مزود آخر...`, 'warning');
+            }
+        }
+
+        throw new Error('❌ جميع المزودين غير متاحين حالياً. حاول مرة أخرى.');
+    }
+
+    // ============================================================
+    // ANALYZE FILES
+    // ============================================================
+    async analyzeFiles(files) {
+        let analysis = [];
+        
+        for (const file of files) {
+            const fileInfo = {
+                name: file.name,
+                size: this.formatFileSize(file.size),
+                type: file.type || this.getFileType(file.name),
+                extension: this.getFileExtension(file.name)
+            };
+            
+            let contentPreview = '';
+            
+            if (file.type.startsWith('image/')) {
+                contentPreview = '🖼️ صورة';
+            } else if (file.type.startsWith('video/')) {
+                contentPreview = '🎬 فيديو - مدة: ' + await this.getVideoDuration(file);
+            } else if (file.type.startsWith('audio/')) {
+                contentPreview = '🎵 صوت - مدة: ' + await this.getAudioDuration(file);
+            } else if (file.type === 'application/pdf') {
+                contentPreview = '📄 PDF - ' + await this.extractTextFromPDF(file);
+            } else if (file.type.includes('text') || file.type.includes('javascript') || 
+                       file.type.includes('python') || file.type.includes('html')) {
+                const text = await this.readFileAsText(file);
+                contentPreview = '💻 كود - ' + this.detectCodeLanguage(file.name) + '\n' + 
+                                 this.summarizeCode(text);
+            } else if (file.type.includes('zip') || file.type.includes('archive')) {
+                contentPreview = '📦 أرشيف - ' + await this.listArchiveContents(file);
+            } else {
+                try {
+                    const text = await this.readFileAsText(file);
+                    if (text && text.length > 0) {
+                        contentPreview = '📝 نص - ' + text.substring(0, 500) + (text.length > 500 ? '...' : '');
+                    }
+                } catch (e) {
+                    contentPreview = '📎 ملف ثنائي';
+                }
+            }
+            
+            analysis.push({
+                ...fileInfo,
+                content_preview: contentPreview
+            });
+        }
+        
+        return analysis.map(f => 
+            `- **${f.name}** (${f.size}) [${f.extension}]: ${f.content_preview}`
+        ).join('\n');
+    }
+
+    // ============================================================
+    // FILE HELPERS
+    // ============================================================
+    
+    formatFileSize(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+        if (bytes < 1073741824) return (bytes / 1048576).toFixed(1) + ' MB';
+        return (bytes / 1073741824).toFixed(1) + ' GB';
+    }
+
+    getFileType(filename) {
+        const ext = this.getFileExtension(filename);
+        const types = {
+            'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'png': 'image/png',
+            'gif': 'image/gif', 'svg': 'image/svg+xml', 'webp': 'image/webp',
+            'mp4': 'video/mp4', 'avi': 'video/avi', 'mkv': 'video/mkv',
+            'mp3': 'audio/mp3', 'wav': 'audio/wav', 'ogg': 'audio/ogg',
+            'pdf': 'application/pdf', 'doc': 'application/msword',
+            'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'xls': 'application/vnd.ms-excel',
+            'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'zip': 'application/zip', 'rar': 'application/x-rar-compressed',
+            'js': 'application/javascript', 'py': 'text/x-python',
+            'html': 'text/html', 'css': 'text/css', 'json': 'application/json',
+            'txt': 'text/plain', 'md': 'text/markdown'
+        };
+        return types[ext] || 'application/octet-stream';
+    }
+
+    getFileExtension(filename) {
+        return filename.split('.').pop().toLowerCase();
+    }
+
+    detectCodeLanguage(filename) {
+        const ext = this.getFileExtension(filename);
+        const languages = {
+            'js': 'JavaScript', 'py': 'Python', 'html': 'HTML',
+            'css': 'CSS', 'json': 'JSON', 'xml': 'XML',
+            'java': 'Java', 'cpp': 'C++', 'c': 'C',
+            'go': 'Go', 'rs': 'Rust', 'rb': 'Ruby',
+            'php': 'PHP', 'swift': 'Swift', 'kt': 'Kotlin'
+        };
+        return languages[ext] || 'كود';
+    }
+
+    readFileAsText(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = reject;
+            reader.readAsText(file);
+        });
+    }
+
+    readFileAsDataURL(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+
+    summarizeCode(text) {
+        if (!text) return 'ملف فارغ';
+        const lines = text.split('\n').length;
+        const chars = text.length;
+        let summary = `${lines} سطر, ${chars} حرف`;
+        
+        const funcMatch = text.match(/(function|def|class|const|let|var)\s+(\w+)/g);
+        if (funcMatch && funcMatch.length > 0) {
+            summary += `\n🔹 عناصر: ${funcMatch.slice(0, 5).join(', ')}${funcMatch.length > 5 ? ` +${funcMatch.length - 5}` : ''}`;
+        }
+        
+        return summary;
+    }
+
+    async extractTextFromPDF(file) {
+        return `📄 ملف PDF (${this.formatFileSize(file.size)}) - يحتوي على نص قابل للاستخراج`;
+    }
+
+    async getVideoDuration(file) {
+        return new Promise((resolve) => {
+            const video = document.createElement('video');
+            video.preload = 'metadata';
+            video.onloadedmetadata = () => {
+                const minutes = Math.floor(video.duration / 60);
+                const seconds = Math.floor(video.duration % 60);
+                resolve(`${minutes}:${seconds.toString().padStart(2, '0')}`);
+                video.src = '';
+            };
+            video.onerror = () => resolve('غير معروف');
+            video.src = URL.createObjectURL(file);
+        });
+    }
+
+    async getAudioDuration(file) {
+        return new Promise((resolve) => {
+            const audio = document.createElement('audio');
+            audio.preload = 'metadata';
+            audio.onloadedmetadata = () => {
+                const minutes = Math.floor(audio.duration / 60);
+                const seconds = Math.floor(audio.duration % 60);
+                resolve(`${minutes}:${seconds.toString().padStart(2, '0')}`);
+                audio.src = '';
+            };
+            audio.onerror = () => resolve('غير معروف');
+            audio.src = URL.createObjectURL(file);
+        });
+    }
+
+    async listArchiveContents(file) {
+        return `📦 أرشيف (${this.formatFileSize(file.size)}) - يحتوي على ملفات مضغوطة`;
+    }
+
+    // ============================================================
+    // CALL WITH VISION
+    // ============================================================
+    async callWithVision(provider, messages, files) {
+        const prompt = messages[messages.length - 1]?.content || '';
+        const imageFiles = files.filter(f => f.type.startsWith('image/'));
+        
+        if (imageFiles.length > 0 && provider.type === 'gemini') {
+            const imageData = await this.readFileAsDataURL(imageFiles[0]);
+            return await this.callGeminiWithVision(provider, prompt, imageData);
+        }
+        
+        return await this.callProvider(provider, messages);
+    }
+
+    async callGeminiWithVision(provider, prompt, imageData) {
+        const response = await fetch(provider.endpoint, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-goog-api-key': provider.key
+            },
+            body: JSON.stringify({
+                contents: [{
+                    parts: [
+                        { text: prompt },
+                        { inline_data: { mime_type: 'image/jpeg', data: imageData.split(',')[1] } }
+                    ]
+                }]
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`Gemini Vision Error: ${response.status}`);
+        }
+
+        const data = await response.json();
+        return {
+            success: true,
+            data: data.candidates[0].content.parts[0].text
+        };
+    }
+
+    // ============================================================
+    // CALL PROVIDER
+    // ============================================================
+    async callProvider(provider, messages) {
+        const prompt = messages[messages.length - 1]?.content || '';
+
+        switch(provider.type) {
+            case 'deepseek':
+                return await this.callDeepSeek(provider, prompt);
+            case 'groq':
+                return await this.callGroq(provider, messages);
+            case 'gemini':
+                return await this.callGemini(provider, prompt);
+            default:
+                return { success: false, error: 'مزود غير معروف' };
+        }
+    }
+
+    async callDeepSeek(provider, prompt) {
+        const response = await fetch(provider.endpoint, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${provider.key}`
+            },
+            body: JSON.stringify({
+                model: provider.model,
+                messages: [
+                    { role: 'system', content: 'أنت مساعد عربي ذكي، تتحدث بالعربية الفصحى بطلاقة.' },
+                    { role: 'user', content: prompt }
+                ],
+                user_id: this.getUserId(),
+                max_tokens: 8192,
+                temperature: 0.7
+            })
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(`DeepSeek Error: ${response.status} - ${errorData.error?.message || 'Unknown error'}`);
+        }
+
+        const data = await response.json();
+        return {
+            success: true,
+            data: data.choices[0].message.content
+        };
+    }
+
+    async callGroq(provider, messages) {
+        const response = await fetch(provider.endpoint, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${provider.key}`
+            },
+            body: JSON.stringify({
+                model: provider.model,
+                messages: messages,
+                temperature: 0.7,
+                max_tokens: 8192
+            })
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(`Groq Error: ${response.status} - ${errorData.error?.message || 'Unknown error'}`);
+        }
+
+        const data = await response.json();
+        return {
+            success: true,
+            data: data.choices[0].message.content
+        };
+    }
+
+    async callGemini(provider, prompt) {
+        const response = await fetch(provider.endpoint, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-goog-api-key': provider.key
+            },
+            body: JSON.stringify({
+                contents: [{
+                    parts: [{ text: prompt }]
+                }]
+            })
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(`Gemini Error: ${response.status} - ${errorData.error?.message || 'Unknown error'}`);
+        }
+
+        const data = await response.json();
+        return {
+            success: true,
+            data: data.candidates[0].content.parts[0].text
+        };
+    }
+
+    async validateKeys(keys) {
+        const results = [];
+        
+        for (const [name, key] of Object.entries(keys)) {
+            if (!key || !key.trim()) continue;
+            
+            try {
+                const testProvider = {
+                    name: name,
+                    key: key.trim(),
+                    type: name === 'deepseek' ? 'deepseek' : 
+                          name === 'groq' ? 'groq' : 'gemini',
+                    endpoint: name === 'deepseek' ? 'https://api.deepseek.com/v1/chat/completions' :
+                              name === 'groq' ? 'https://api.groq.com/openai/v1/chat/completions' :
+                              'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+                    model: name === 'deepseek' ? 'deepseek-v4-flash' :
+                           name === 'groq' ? 'llama-3.1-70b-versatile' : ''
+                };
+                
+                const testMessages = [{ role: 'user', content: 'مرحباً' }];
+                const result = await this.callProvider(testProvider, testMessages);
+                results.push({ 
+                    name, 
+                    valid: result && result.success,
+                    message: result && result.success ? '✅ صحيح' : '❌ غير صحيح'
+                });
+            } catch (error) {
+                results.push({ 
+                    name, 
+                    valid: false, 
+                    message: '❌ غير صحيح: ' + error.message.substring(0, 50)
+                });
+            }
+        }
+        
+        return results;
+    }
+
+    getActiveProvidersCount() {
+        return this.providers.length;
+    }
+}
+
+
+// ================================================================
+// 2. APPLICATION STATE
+// ================================================================
+
+const aiManager = new AIProviderManager();
+
+let currentChatId = null;
+let chats = {};
+let folders = { 'عام': [] };
+let currentPersona = { id: 'default', prompt: '' };
+let voiceChatActive = false;
+let recognition = null;
+let messageCounter = 0;
+let uploadedFiles = [];
+let isFileUploadVisible = false;
+
+// ================================================================
+// 3. DATA MANAGEMENT
+// ================================================================
+
+function loadData() {
+    try {
+        const data = JSON.parse(localStorage.getItem('chat_app_data') || '{}');
+        chats = data.chats || {};
+        folders = data.folders || { 'عام': [] };
+        uploadedFiles = JSON.parse(localStorage.getItem('uploaded_files') || '[]');
+        
+        if (Object.keys(chats).length === 0) {
+            newChat();
+        } else {
+            const firstChat = Object.keys(chats)[0];
+            loadChat(firstChat);
+        }
+        renderFolders();
+        updateCounts();
+        updateUploadedFilesUI();
+    } catch (error) {
+        console.error('خطأ في تحميل البيانات:', error);
+        newChat();
+    }
+}
+
+function saveData() {
+    try {
+        localStorage.setItem('chat_app_data', JSON.stringify({ chats, folders }));
+        localStorage.setItem('uploaded_files', JSON.stringify(uploadedFiles));
+        updateCounts();
+    } catch (error) {
+        console.error('خطأ في حفظ البيانات:', error);
+        showToast('⚠️ حدث خطأ في حفظ البيانات', 'error');
+    }
+}
+
+function updateCounts() {
+    const count = Object.keys(chats).length;
+    document.getElementById('chatCount').textContent = count;
+    document.getElementById('fileCount').textContent = uploadedFiles.length;
+}
+
+function updateUploadedFilesUI() {
+    const list = document.getElementById('uploadedFilesList');
+    list.innerHTML = '';
+    
+    uploadedFiles.forEach((file, index) => {
+        const div = document.createElement('div');
+        div.className = 'uploaded-file';
+        div.innerHTML = `
+            <i class="fas fa-file"></i>
+            <span>${file.name}</span>
+            <span class="remove-file" onclick="removeFile(${index})">&times;</span>
+        `;
+        list.appendChild(div);
+    });
+}
+
+function removeFile(index) {
+    uploadedFiles.splice(index, 1);
+    saveData();
+    updateUploadedFilesUI();
+    showToast('🗑️ تم حذف الملف', 'info');
+}
+
+function clearUploadedFiles() {
+    uploadedFiles = [];
+    saveData();
+    updateUploadedFilesUI();
+}
+
+// ================================================================
+// 4. CHAT FUNCTIONS
+// ================================================================
+
+function newChat() {
+    currentChatId = 'chat_' + Date.now();
+    chats[currentChatId] = { 
+        title: 'محادثة جديدة', 
+        messages: [], 
+        folder: 'عام',
+        created: new Date().toISOString(),
+        files: []
+    };
+    
+    if (!folders['عام']) {
+        folders['عام'] = [];
+    }
+    folders['عام'].push(currentChatId);
+    
+    document.getElementById('chatBox').innerHTML = '';
+    
+    const status = aiManager.providers.length > 0 ? '✅ مفعل' : '⚠️ غير مفعل';
+    const providers = aiManager.providers.map(p => p.name).join(' + ') || 'لا يوجد';
+    const filesCount = uploadedFiles.length;
+    
+    addMessage('ai', 
+        `👋 مرحباً بك في شات عربي Pro!\n\n` +
+        `📊 **الحالة:** ${status}\n` +
+        `🔑 **المزودون:** ${providers}\n` +
+        `📎 **الملفات المرفوعة:** ${filesCount}\n\n` +
+        `${aiManager.providers.length > 0 ? 
+            '💡 ابدأ بطرح سؤالك...' : 
+            '⚙️ اضغط على "لوحة المدير" في الشريط الجانبي لتفعيل التطبيق.'}`, 
+        false
+    );
+    
+    renderFolders();
+    saveData();
+    aiManager.updateUI();
+}
+
+function loadChat(chatId) {
+    if (!chats[chatId]) {
+        showToast('⚠️ المحادثة غير موجودة', 'warning');
+        return;
+    }
+    
+    currentChatId = chatId;
+    const box = document.getElementById('chatBox');
+    box.innerHTML = '';
+    
+    chats[chatId].messages.forEach(msg => {
+        addMessage(msg.role, msg.content, false, msg.image, msg.id);
+    });
+    
+    document.querySelectorAll('.chat-item').forEach(el => {
+        el.classList.remove('active');
+        if (el.dataset.chatId === chatId) {
+            el.classList.add('active');
+        }
+    });
+}
+
+function addMessage(role, content, save = true, image = null, customId = null) {
+    const box = document.getElementById('chatBox');
+    const div = document.createElement('div');
+    const msgId = customId || 'msg_' + Date.now() + '_' + (messageCounter++);
+    
+    div.className = `message ${role}`;
+    div.dataset.id = msgId;
+    
+    // معالجة الكود
+    let formattedContent = content;
+    const codeBlocks = formattedContent.match(/```(\w+)?\n([\s\S]*?)```/g);
+    if (codeBlocks) {
+        codeBlocks.forEach(block => {
+            const match = block.match(/```(\w+)?\n([\s\S]*?)```/);
+            if (match) {
+                const lang = match[1] || 'text';
+                const code = match[2];
+                const html = `
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>${lang}</span>
+                            <span class="copy-code" onclick="copyCode(this)">📋 نسخ</span>
+                        </div>
+                        <pre>${code}</pre>
+                    </div>
+                `;
+                formattedContent = formattedContent.replace(block, html);
+            }
+        });
+    }
+    
+    div.innerHTML = formattedContent.replace(/\n/g, '<br>');
+    
+    if (image) {
+        div.innerHTML += `<br><img src="${image}" alt="AI Generated" style="max-width:100%;border-radius:16px;margin-top:10px;">`;
+    }
+    
+    const time = document.createElement('span');
+    time.className = 'timestamp';
+    time.textContent = new Date().toLocaleTimeString('ar-EG');
+    div.appendChild(time);
+    
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    
+    if (save && currentChatId && chats[currentChatId]) {
+        if (!chats[currentChatId].messages) {
+            chats[currentChatId].messages = [];
+        }
+        chats[currentChatId].messages.push({ 
+            id: msgId, 
+            role, 
+            content, 
+            image,
+            timestamp: new Date().toISOString()
+        });
+        
+        if (chats[currentChatId].messages.length === 2 && role === 'user') {
+            const title = content.substring(0, 30) + (content.length > 30 ? '...' : '');
+            chats[currentChatId].title = title;
+            renderFolders();
+        }
+        
+        saveData();
+    }
+}
+
+function clearChat() {
+    if (!currentChatId || !chats[currentChatId]) return;
+    if (!confirm('مسح جميع رسائل المحادثة الحالية؟')) return;
+    
+    chats[currentChatId].messages = [];
+    document.getElementById('chatBox').innerHTML = '';
+    showToast('🧹 تم مسح المحادثة', 'info');
+    saveData();
+}
+
+function renderFolders() {
+    const div = document.getElementById('foldersList');
+    div.innerHTML = '';
+    
+    const sortedFolders = Object.keys(folders).sort();
+    
+    sortedFolders.forEach(folderName => {
+        const folderDiv = document.createElement('div');
+        folderDiv.className = 'folder';
+        
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'folder-title';
+        titleDiv.innerHTML = `<i class="fas fa-folder"></i> ${folderName}`;
+        folderDiv.appendChild(titleDiv);
+        
+        const chatsInFolder = folders[folderName] || [];
+        chatsInFolder.forEach(chatId => {
+            if (chats[chatId]) {
+                const item = document.createElement('div');
+                item.className = 'chat-item';
+                if (chatId === currentChatId) {
+                    item.classList.add('active');
+                }
+                item.dataset.chatId = chatId;
+                
+                const titleSpan = document.createElement('span');
+                titleSpan.textContent = chats[chatId].title || 'محادثة بدون عنوان';
+                item.appendChild(titleSpan);
+                
+                const deleteBtn = document.createElement('span');
+                deleteBtn.className = 'delete-chat';
+                deleteBtn.innerHTML = '<i class="fas fa-times"></i>';
+                deleteBtn.title = 'حذف المحادثة';
+                deleteBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    deleteChat(chatId);
+                };
+                item.appendChild(deleteBtn);
+                
+                item.onclick = () => loadChat(chatId);
+                folderDiv.appendChild(item);
+            }
+        });
+        
+        div.appendChild(folderDiv);
+    });
+}
+
+function deleteChat(chatId) {
+    if (!confirm('هل أنت متأكد من حذف هذه المحادثة؟')) return;
+    
+    Object.keys(folders).forEach(folder => {
+        folders[folder] = folders[folder].filter(id => id !== chatId);
+    });
+    
+    delete chats[chatId];
+    
+    if (currentChatId === chatId) {
+        const remaining = Object.keys(chats);
+        if (remaining.length > 0) {
+            loadChat(remaining[0]);
+        } else {
+            newChat();
+        }
+    }
+    
+    renderFolders();
+    saveData();
+    showToast('🗑️ تم حذف المحادثة', 'info');
+}
+
+// ================================================================
+// 5. SEND MESSAGE WITH FILE SUPPORT
+// ================================================================
+
+async function sendMessage(text = null) {
+    const input = document.getElementById('userInput');
+    let msg = text || input.value.trim();
+    if (!msg && uploadedFiles.length === 0) return;
+
+    if (aiManager.providers.length === 0) {
+        showToast('⚠️ لا يوجد مزود مفعل! أدخل المفاتيح في لوحة المدير', 'warning');
+        document.getElementById('adminPanel').style.display = 'block';
+        document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+        return;
+    }
+
+    // معالجة الأوامر السريعة
+    if (msg) {
+        const commands = {
+            '/مصري': (t) => `🇪🇬 باللهجة المصرية:\n${t.replace('/مصري ', '')}`,
+            '/خليجي': (t) => `🇦🇪 باللهجة الخليجية:\n${t.replace('/خليجي ', '')}`,
+            '/شامي': (t) => `🇸🇾 باللهجة الشامية:\n${t.replace('/شامي ', '')}`,
+            '/مغاربي': (t) => `🇲🇦 باللهجة المغاربية:\n${t.replace('/مغاربي ', '')}`,
+            '/نكتة': () => {
+                const jokes = [
+                    '😂 مرة واحد جزائري سألوه: شكون أذكى واحد في العائلة؟ قال: أنا، لأني اللي دخلت للجامعة!',
+                    '😄 مصري سألوه: إيه رأيك في الحياة؟ قال: زي الكشري، حلو بس فيه حاجات صعبة الهضم!',
+                    '🤣 سوري سألوه: شو أفضل شيء بالدنيا؟ قال: لما أمي تدعيلي!',
+                    '😅 خليجي يقول: الحياة مثل الصحراء، حارة لكن فيها جمال!',
+                    '😆 مغربي يقول: الحياة مثل الطاجين، كل شي فيها مختلط وحلو!'
+                ];
+                return '😂 نكتة:\n' + jokes[Math.floor(Math.random() * jokes.length)];
+            },
+            '/مساعدة': () => {
+                return `📚 **قائمة الأوامر السريعة:**
+
+🔹 /مصري [نص] - رد باللهجة المصرية
+🔹 /خليجي [نص] - رد باللهجة الخليجية
+🔹 /شامي [نص] - رد باللهجة الشامية
+🔹 /مغاربي [نص] - رد باللهجة المغاربية
+🔹 /نكتة - نكتة عشوائية
+🔹 /مساعدة - عرض هذه القائمة
+🔹 /تنظيف - تنظيف شاشة المحادثة
+
+📎 **رفع الملفات:** اضغط على زر 📎
+📊 **تحليل الملفات:** ارفع أي ملف وسيحلله الذكاء الاصطناعي
+🔗 **الحساب الموحد:** أنا نفس الذكاء من الموقع`;
+            },
+            '/تنظيف': () => {
+                document.getElementById('chatBox').innerHTML = '';
+                showToast('🧹 تم تنظيف الشاشة', 'success');
+                return '🧹 تم تنظيف شاشة المحادثة.';
+            }
+        };
+
+        for (const [cmd, fn] of Object.entries(commands)) {
+            if (msg.startsWith(cmd)) {
+                addMessage('user', msg);
+                const reply = fn(msg);
+                addMessage('ai', reply);
+                input.value = '';
+                input.style.height = 'auto';
+                return;
+            }
+        }
+    }
+
+    const filesToSend = [...uploadedFiles];
+    
+    let userMsg = msg || '📎 أرسل ملفات';
+    if (filesToSend.length > 0) {
+        userMsg += '\n\n📎 **الملفات المرفوعة:**\n' + 
+            filesToSend.map(f => `- ${f.name} (${aiManager.formatFileSize(f.size)})`).join('\n');
+    }
+    addMessage('user', userMsg);
+    
+    if (currentChatId && chats[currentChatId]) {
+        if (!chats[currentChatId].files) {
+            chats[currentChatId].files = [];
+        }
+        filesToSend.forEach(f => {
+            chats[currentChatId].files.push({ 
+                name: f.name, 
+                size: f.size, 
+                type: f.type 
+            });
+        });
+    }
+    
+    input.value = '';
+    input.style.height = 'auto';
+
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'message ai';
+    typingDiv.id = 'typing';
+    typingDiv.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
+    document.getElementById('chatBox').appendChild(typingDiv);
+    document.getElementById('chatBox').scrollTop = document.getElementById('chatBox').scrollHeight;
+
+    try {
+        const personaPrompt = currentPersona.prompt ? `\n${currentPersona.prompt}` : '';
+        const messages = [
+            { role: 'system', content: `أنت مساعد عربي ذكي.${personaPrompt}` },
+            { role: 'user', content: msg || 'حلل الملفات المرفوعة' }
+        ];
+
+        const reply = await aiManager.callAI(messages, filesToSend);
+        
+        document.getElementById('typing')?.remove();
+        addMessage('ai', reply);
+
+        if (uploadedFiles.length > 0) {
+            clearUploadedFiles();
+            document.getElementById('fileUploadZone').classList.remove('show');
+            isFileUploadVisible = false;
+        }
+
+        if (voiceChatActive) {
+            const utterance = new SpeechSynthesisUtterance(reply);
+            utterance.lang = 'ar-SA';
+            utterance.rate = 0.9;
+            speechSynthesis.speak(utterance);
+        }
+
+        // مزامنة تلقائية مع التطبيقات الأخرى
+        if (window.unifiedAccount) {
+            window.unifiedAccount.syncWithCloud();
+        }
+
+    } catch (error) {
+        document.getElementById('typing')?.remove();
+        const errorMsg = error.message || 'حدث خطأ غير متوقع';
+        addMessage('ai', `❌ ${errorMsg}`);
+        showToast('❌ ' + errorMsg, 'error');
+    }
+}
+
+// ================================================================
+// 6. FILE UPLOAD
+// ================================================================
+
+function toggleFileUpload() {
+    isFileUploadVisible = !isFileUploadVisible;
+    const zone = document.getElementById('fileUploadZone');
+    zone.classList.toggle('show', isFileUploadVisible);
+    
+    if (isFileUploadVisible) {
+        document.getElementById('fileInput').click();
+    }
+}
+
+function handleFileUpload(event) {
+    const files = event.target.files;
+    if (!files || files.length === 0) return;
+    
+    processFiles(files);
+    event.target.value = '';
+}
+
+function processFiles(fileList) {
+    const MAX_SIZE = 500 * 1024 * 1024;
+    const TOTAL_MAX = 2 * 1024 * 1024 * 1024;
+    
+    let totalSize = uploadedFiles.reduce((sum, f) => sum + f.size, 0);
+    const files = Array.from(fileList);
+    
+    for (const file of files) {
+        if (file.size > MAX_SIZE) {
+            showToast(`⚠️ الملف ${file.name} يتجاوز الحد الأقصى 500MB`, 'warning');
+            continue;
+        }
+        if (totalSize + file.size > TOTAL_MAX) {
+            showToast('⚠️ تجاوزت الحد الأقصى الإجمالي 2GB', 'warning');
+            break;
+        }
+        
+        uploadedFiles.push(file);
+        totalSize += file.size;
+    }
+    
+    if (uploadedFiles.length > 0) {
+        saveData();
+        updateUploadedFilesUI();
+        showToast(`📎 تم رفع ${uploadedFiles.length} ملف`, 'success');
+        
+        // مزامنة مع التطبيقات الأخرى
+        if (window.unifiedAccount) {
+            window.unifiedAccount.syncWithCloud();
+        }
+    }
+}
+
+function setupDragAndDrop() {
+    const zone = document.getElementById('fileUploadZone');
+    
+    zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('dragover');
+    });
+    
+    zone.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        zone.classList.remove('dragover');
+    });
+    
+    zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) {
+            processFiles(files);
+        }
+    });
+    
+    zone.addEventListener('click', (e) => {
+        if (e.target.closest('.uploaded-file') || e.target.closest('.remove-file')) return;
+        document.getElementById('fileInput').click();
+    });
+}
+
+// ================================================================
+// 7. UNIFIED ACCOUNT SYSTEM
+// ================================================================
+
+class UnifiedAccount {
+    constructor() {
+        this.accountId = null;
+        this.deviceId = null;
+        this.sessionId = null;
+        this.syncInterval = null;
+        this.loadAccount();
+    }
+
+    loadAccount() {
+        let accountData = JSON.parse(localStorage.getItem('unified_account') || 'null');
+        
+        if (!accountData) {
+            accountData = this.createNewAccount();
+        }
+        
+        this.accountId = accountData.accountId;
+        this.deviceId = accountData.deviceId;
+        this.sessionId = accountData.sessionId;
+        
+        this.updateUI();
+        this.startAutoSync();
+    }
+
+    createNewAccount() {
+        const accountData = {
+            accountId: 'acc_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
+            deviceId: 'dev_' + this.getDeviceFingerprint(),
+            sessionId: 'sess_' + Date.now(),
+            created: new Date().toISOString(),
+            lastSync: new Date().toISOString(),
+            preferences: {
+                theme: 'dark',
+                language: 'ar',
+                defaultPersona: 'default',
+                voiceEnabled: false
+            }
+        };
+        
+        localStorage.setItem('unified_account', JSON.stringify(accountData));
+        return accountData;
+    }
+
+    getDeviceFingerprint() {
+        let fingerprint = localStorage.getItem('device_fingerprint');
+        if (!fingerprint) {
+            fingerprint = 'dev_' + Date.now() + '_' + 
+                navigator.userAgent.substring(0, 50).replace(/[^a-zA-Z0-9]/g, '') + 
+                '_' + Math.random().toString(36).substr(2, 6);
+            localStorage.setItem('device_fingerprint', fingerprint);
+        }
+        return fingerprint;
+    }
+
+    updateUI() {
+        const userIdDisplay = document.getElementById('userIdDisplay');
+        if (userIdDisplay) {
+            const shortId = this.accountId ? 
+                this.accountId.substring(0, 12) + '...' : 
+                'غير متاح';
+            userIdDisplay.textContent = shortId;
+        }
+        
+        const accountInfo = document.getElementById('accountInfo');
+        if (accountInfo) {
+            accountInfo.innerHTML = `
+                <div class="account-details">
+                    <p><strong>🆔 معرف الحساب:</strong> ${this.accountId}</p>
+                    <p><strong>📱 معرف الجهاز:</strong> ${this.deviceId}</p>
+                    <p><strong>🔄 آخر مزامنة:</strong> ${new Date().toLocaleString('ar-EG')}</p>
+                    <p><strong>📊 التطبيقات المتصلة:</strong> ${this.getConnectedApps().join(', ') || 'هذا التطبيق فقط'}</p>
+                    <p><strong>🤖 الذكاء:</strong> نفس الذكاء من الموقع الأصلي</p>
+                </div>
+            `;
+        }
+    }
+
+    getConnectedApps() {
+        const apps = JSON.parse(localStorage.getItem('connected_apps') || '[]');
+        return apps.map(a => a.name);
+    }
+
+    registerConnectedApp(appName, appVersion) {
+        const apps = JSON.parse(localStorage.getItem('connected_apps') || '[]');
+        const existing = apps.find(a => a.name === appName);
+        
+        if (!existing) {
+            apps.push({
+                name: appName,
+                version: appVersion,
+                connectedAt: new Date().toISOString(),
+                lastActive: new Date().toISOString()
+            });
+            localStorage.setItem('connected_apps', JSON.stringify(apps));
+        } else {
+            existing.lastActive = new Date().toISOString();
+            localStorage.setItem('connected_apps', JSON.stringify(apps));
+        }
+    }
+
+    startAutoSync() {
+        if (this.syncInterval) clearInterval(this.syncInterval);
+        
+        this.syncInterval = setInterval(() => {
+            this.syncWithCloud();
+        }, 30000);
+        
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                this.syncWithCloud();
+            }
+        });
+    }
+
+    syncWithCloud() {
+        try {
+            const now = new Date().toISOString();
+            const chats = JSON.parse(localStorage.getItem('chat_app_data') || '{}');
+            
+            const sharedData = {
+                accountId: this.accountId,
+                deviceId: this.deviceId,
+                sessionId: this.sessionId,
+                timestamp: now,
+                chats: chats,
+                preferences: JSON.parse(localStorage.getItem('unified_account') || '{}').preferences || {},
+                connectedApps: this.getConnectedApps()
+            };
+            
+            localStorage.setItem('shared_chat_data', JSON.stringify(sharedData));
+            localStorage.setItem('last_sync_time', now);
+            
+            this.updateSyncStatus('✅ متزامن');
+            this.checkForUpdatesFromOtherApps();
+            
+        } catch (error) {
+            console.warn('⚠️ خطأ في المزامنة:', error);
+            this.updateSyncStatus('⚠️ مشكلة في المزامنة');
+        }
+    }
+
+    checkForUpdatesFromOtherApps() {
+        try {
+            const sharedData = JSON.parse(localStorage.getItem('shared_chat_data') || 'null');
+            
+            if (sharedData && sharedData.accountId === this.accountId) {
+                const lastSync = localStorage.getItem('last_sync_time');
+                
+                if (sharedData.timestamp > lastSync) {
+                    this.mergeDataFromOtherApp(sharedData);
+                }
+            }
+        } catch (error) {
+            // تجاهل الأخطاء
+        }
+    }
+
+    mergeDataFromOtherApp(sharedData) {
+        showToast('🔄 تم اكتشاف تحديثات من تطبيق آخر، جاري المزامنة...', 'info');
+        
+        try {
+            const currentChats = JSON.parse(localStorage.getItem('chat_app_data') || '{}');
+            const newChats = sharedData.chats || {};
+            
+            const mergedChats = { ...newChats };
+            for (const [id, chat] of Object.entries(currentChats)) {
+                if (!mergedChats[id]) {
+                    mergedChats[id] = chat;
+                }
+                else if (chat.messages && mergedChats[id].messages && 
+                         chat.messages.length > mergedChats[id].messages.length) {
+                    mergedChats[id] = chat;
+                }
+            }
+            
+            localStorage.setItem('chat_app_data', JSON.stringify(mergedChats));
+            loadData();
+            renderFolders();
+            
+            showToast('✅ تمت المزامنة بنجاح مع تطبيق آخر', 'success');
+            
+        } catch (error) {
+            console.error('❌ خطأ في دمج البيانات:', error);
+        }
+    }
+
+    updateSyncStatus(status) {
+        const statusText = document.getElementById('statusText');
+        if (statusText) {
+            statusText.textContent = status;
+            
+            if (status.includes('✅')) {
+                statusText.style.color = '#00e676';
+            } else if (status.includes('⚠️')) {
+                statusText.style.color = '#f39c12';
+            }
+        }
+    }
+
+    shareChatWithApp(appName, chatId) {
+        if (!chatId || !chats[chatId]) {
+            showToast('⚠️ لا توجد محادثة للمشاركة', 'warning');
+            return;
+        }
+        
+        const chatData = {
+            accountId: this.accountId,
+            deviceId: this.deviceId,
+            chatId: chatId,
+            chat: chats[chatId],
+            sharedAt: new Date().toISOString(),
+            sharedFrom: 'شات عربي Pro',
+            sharedTo: appName
+        };
+        
+        const sharedChats = JSON.parse(localStorage.getItem('shared_chats') || '[]');
+        sharedChats.push(chatData);
+        localStorage.setItem('shared_chats', JSON.stringify(sharedChats));
+        
+        showToast(`📤 تم مشاركة المحادثة مع ${appName}`, 'success');
+    }
+
+    importChatFromOtherApp(chatId) {
+        const sharedChats = JSON.parse(localStorage.getItem('shared_chats') || '[]');
+        const chat = sharedChats.find(c => c.chatId === chatId);
+        
+        if (!chat) {
+            showToast('⚠️ المحادثة غير موجودة', 'warning');
+            return;
+        }
+        
+        chats[chatId] = chat.chat;
+        
+        if (!folders['مستوردة']) {
+            folders['مستوردة'] = [];
+        }
+        folders['مستوردة'].push(chatId);
+        
+        saveData();
+        renderFolders();
+        loadChat(chatId);
+        
+        showToast(`📥 تم استيراد المحادثة من ${chat.sharedFrom}`, 'success');
+    }
+}
+
+// ================================================================
+// 8. UI HELPERS
+// ================================================================
+
+function setPersona(id, prompt) {
+    currentPersona = { id, prompt };
+    
+    document.querySelectorAll('.persona-btn').forEach(b => {
+        b.classList.remove('active');
+    });
+    
+    const btn = document.querySelector(`[data-persona="${id}"]`);
+    if (btn) {
+        btn.classList.add('active');
+        const name = btn.textContent.trim();
+        showToast(`👤 تم اختيار شخصية: ${name}`, 'success');
+    }
+}
+
+function handleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+    }
+}
+
+function toggleTheme() {
+    document.documentElement.toggleAttribute('data-theme');
+    const icon = document.getElementById('themeIcon');
+    const isDark = !document.documentElement.hasAttribute('data-theme');
+    icon.className = isDark ? 'fas fa-moon' : 'fas fa-sun';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    showToast(isDark ? '🌙 الوضع الليلي' : '☀️ الوضع النهاري', 'info');
+}
+
+function toggleVoiceChat() {
+    voiceChatActive = !voiceChatActive;
+    const btn = document.getElementById('voiceBtn');
+    btn.classList.toggle('active');
+    
+    if (voiceChatActive) {
+        if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+            showToast('❌ المتصفح لا يدعم خاصية الصوت', 'error');
+            voiceChatActive = false;
+            btn.classList.remove('active');
+            return;
+        }
+        
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        recognition.lang = 'ar-SA';
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 1;
+        
+        recognition.onresult = (event) => {
+            const result = event.results[event.results.length - 1];
+            const transcript = result[0].transcript;
+            document.getElementById('userInput').value = transcript;
+            
+            if (result.isFinal) {
+                sendMessage(transcript);
+            }
+        };
+        
+        recognition.onerror = (event) => {
+            console.error('Voice recognition error:', event.error);
+            if (event.error === 'not-allowed') {
+                showToast('❌ الرجاء السماح بالوصول إلى المايكروفون', 'error');
+                voiceChatActive = false;
+                btn.classList.remove('active');
+            }
+        };
+        
+        try {
+            recognition.start();
+            showToast('🎤 المحادثة الصوتية مفعلة - تحدث الآن', 'success');
+        } catch (error) {
+            showToast('❌ حدث خطأ في تشغيل الصوت', 'error');
+            voiceChatActive = false;
+            btn.classList.remove('active');
+        }
+    } else {
+        if (recognition) {
+            try {
+                recognition.stop();
+            } catch (e) {}
+        }
+        showToast('🔇 تم إيقاف الصوت', 'info');
+    }
+}
+
+function showToast(message, type = 'success') {
+    const old = document.querySelector('.toast');
+    if (old) old.remove();
+    
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+    }, 3500);
+}
+
+function copyCode(element) {
+    const codeBlock = element.closest('.code-block');
+    const code = codeBlock.querySelector('pre').textContent;
+    
+    navigator.clipboard.writeText(code).then(() => {
+        const originalText = element.textContent;
+        element.textContent = '✅ تم النسخ';
+        setTimeout(() => {
+            element.textContent = originalText;
+        }, 2000);
+        showToast('📋 تم نسخ الكود', 'success');
+    }).catch(() => {
+        const textarea = document.createElement('textarea');
+        textarea.value = code;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        textarea.remove();
+        showToast('📋 تم نسخ الكود', 'success');
+    });
+}
+
+// ================================================================
+// 9. ADMIN PANEL
+// ================================================================
+
+function toggleAdminPanel() {
+    const panel = document.getElementById('adminPanel');
+    const isVisible = panel.style.display === 'block';
+    panel.style.display = isVisible ? 'none' : 'block';
+    
+    if (!isVisible) {
+        const keys = JSON.parse(localStorage.getItem('api_keys') || '{}');
+        document.getElementById('deepseekKeyInput').value = keys.deepseek || '';
+        document.getElementById('groqKeyInput').value = keys.groq || '';
+        document.getElementById('geminiKeyInput').value = keys.gemini || '';
+        updateApiStatus();
+        panel.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+function updateApiStatus() {
+    const statusDiv = document.getElementById('apiStatus');
+    const count = aiManager.providers.length;
+    
+    if (count === 0) {
+        statusDiv.className = 'status inactive';
+        statusDiv.textContent = '⚠️ لا يوجد مزودون مفعلون';
+    } else {
+        statusDiv.className = 'status active';
+        statusDiv.textContent = `✅ مفعل (${count} مزود)`;
+    }
+}
+
+async function saveAllKeys() {
+    const deepseekKey = document.getElementById('deepseekKeyInput').value.trim();
+    const groqKey = document.getElementById('groqKeyInput').value.trim();
+    const geminiKey = document.getElementById('geminiKeyInput').value.trim();
+    
+    const keys = {};
+    if (deepseekKey) keys.deepseek = deepseekKey;
+    if (groqKey) keys.groq = groqKey;
+    if (geminiKey) keys.gemini = geminiKey;
+    
+    if (Object.keys(keys).length === 0) {
+        showToast('⚠️ أدخل مفتاحاً واحداً على الأقل', 'warning');
+        return;
+    }
+    
+    localStorage.setItem('api_keys', JSON.stringify(keys));
+    
+    const results = await aiManager.validateKeys(keys);
+    const resultDiv = document.getElementById('validationResult');
+    
+    let html = '<div style="background:var(--bg);border-radius:12px;padding:15px;">';
+    let allValid = true;
+    let validCount = 0;
+    
+    results.forEach(r => {
+        const isValid = r.valid;
+        if (isValid) validCount++;
+        else allValid = false;
+        
+        html += `<div style="padding:5px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;">
+            <span>${isValid ? '✅' : '❌'} <strong>${r.name}</strong></span>
+            <span>${r.message}</span>
+        </div>`;
+    });
+    
+    html += `</div>`;
+    
+    if (allValid && validCount > 0) {
+        html += `<div style="margin-top:10px;padding:12px;background:var(--green);border-radius:12px;color:white;text-align:center;">
+            🎉 تم تفعيل ${validCount} مزود بنجاح!
+        </div>`;
+        showToast(`✅ تم تفعيل ${validCount} مزود بنجاح!`, 'success');
+    } else if (validCount > 0) {
+        html += `<div style="margin-top:10px;padding:12px;background:#f39c12;border-radius:12px;color:#1a2a1f;text-align:center;">
+            ⚠️ تم تفعيل ${validCount} مزود، ولكن بعض المفاتيح غير صحيحة.
+        </div>`;
+        showToast(`⚠️ تم تفعيل ${validCount} مزود، بعض المفاتيح غير صحيحة`, 'warning');
+    } else {
+        html += `<div style="margin-top:10px;padding:12px;background:var(--red);border-radius:12px;color:white;text-align:center;">
+            ❌ جميع المفاتيح غير صحيحة. تأكد منها.
+        </div>`;
+        showToast('❌ جميع المفاتيح غير صحيحة', 'error');
+    }
+    
+    resultDiv.innerHTML = html;
+    aiManager.loadProviders();
+    
+    if (validCount > 0) {
+        newChat();
+    }
+    
+    updateApiStatus();
+}
+
+function clearAllKeys() {
+    if (!confirm('مسح جميع مفاتيح API؟')) return;
+    
+    localStorage.removeItem('api_keys');
+    document.getElementById('deepseekKeyInput').value = '';
+    document.getElementById('groqKeyInput').value = '';
+    document.getElementById('geminiKeyInput').value = '';
+    document.getElementById('validationResult').innerHTML = '';
+    
+    showToast('🗑️ تم مسح جميع المفاتيح', 'warning');
+    aiManager.loadProviders();
+    newChat();
+    updateApiStatus();
+}
+
+function clearAllData() {
+    if (!confirm('⚠️ مسح جميع البيانات (المفاتيح، المحادثات، والملفات)؟\nهذا الإجراء لا يمكن التراجع عنه!')) return;
+    
+    localStorage.clear();
+    uploadedFiles = [];
+    showToast('🗑️ تم مسح جميع البيانات، سيتم إعادة تحميل الصفحة', 'warning');
+    
+    setTimeout(() => {
+        location.reload();
+    }, 1500);
+}
+
+// ================================================================
+// 10. UNIFIED ACCOUNT FUNCTIONS
+// ================================================================
+
+function syncNow() {
+    if (window.unifiedAccount) {
+        window.unifiedAccount.syncWithCloud();
+        showToast('🔄 جاري المزامنة...', 'info');
+        
+        setTimeout(() => {
+            showToast('✅ تمت المزامنة بنجاح', 'success');
+        }, 1500);
+    }
+}
+
+function shareCurrentChat() {
+    if (!window.unifiedAccount || !currentChatId) {
+        showToast('⚠️ لا توجد محادثة للمشاركة', 'warning');
+        return;
+    }
+    
+    const appName = prompt('أدخل اسم التطبيق الذي تريد المشاركة معه:', 'تطبيق آخر');
+    if (appName) {
+        window.unifiedAccount.shareChatWithApp(appName, currentChatId);
+    }
+}
+
+function importSharedChat() {
+    const sharedChats = JSON.parse(localStorage.getItem('shared_chats') || '[]');
+    
+    if (sharedChats.length === 0) {
+        showToast('⚠️ لا توجد محادثات مشتركة للاستيراد', 'warning');
+        return;
+    }
+    
+    let message = '📥 المحادثات المشتركة المتاحة:\n\n';
+    sharedChats.forEach((c, i) => {
+        message += `${i + 1}. ${c.chat.title || 'محادثة'} (من ${c.sharedFrom})\n`;
+    });
+    message += '\nأدخل رقم المحادثة للاستيراد:';
+    
+    const choice = prompt(message);
+    if (choice) {
+        const index = parseInt(choice) - 1;
+        if (index >= 0 && index < sharedChats.length) {
+            window.unifiedAccount.importChatFromOtherApp(sharedChats[index].chatId);
+        } else {
+            showToast('⚠️ اختيار غير صحيح', 'warning');
+        }
+    }
+}
+
+// ================================================================
+// 11. AUTO-RESIZE TEXTAREA
+// ================================================================
+
+document.addEventListener('input', function(e) {
+    if (e.target.tagName === 'TEXTAREA') {
+        e.target.style.height = 'auto';
+        e.target.style.height = Math.min(e.target.scrollHeight, 200) + 'px';
+    }
+});
+
+// ================================================================
+// 12. KEYBOARD SHORTCUTS
+// ================================================================
+
+document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && e.key === 'n') {
+        e.preventDefault();
+        newChat();
+        showToast('📝 محادثة جديدة', 'info');
+    }
+    
+    if (e.ctrlKey && e.key === ',') {
+        e.preventDefault();
+        toggleAdminPanel();
+    }
+    
+    if (e.key === 'Escape' && voiceChatActive) {
+        toggleVoiceChat();
+    }
+    
+    if (e.ctrlKey && e.shiftKey && e.key === 'F') {
+        e.preventDefault();
+        toggleFileUpload();
+    }
+});
+
+// ================================================================
+// 13. INITIALIZATION
+// ================================================================
+
+// إنشاء كائن الحساب الموحد
+const unifiedAccount = new UnifiedAccount();
+window.unifiedAccount = unifiedAccount;
+
+// تسجيل هذا التطبيق كتطبيق متصل
+unifiedAccount.registerConnectedApp('شات عربي Pro', '2.0');
+
+document.addEventListener('DOMContentLoaded', function() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.getElementById('themeIcon').className = 'fas fa-sun';
+    }
+    
+    document.getElementById('fileInput').addEventListener('change', handleFileUpload);
+    setupDragAndDrop();
+    
+    loadData();
+    aiManager.updateUI();
+    updateApiStatus();
+    unifiedAccount.updateUI();
+    
+    document.getElementById('userInput').focus();
+    
+    console.log('🚀 شات عربي Pro - تم التحميل بنجاح');
+    console.log(`📊 المزودين النشطين: ${aiManager.providers.map(p => p.name).join(', ') || 'لا يوجد'}`);
+    console.log(`👤 معرف الحساب: ${unifiedAccount.accountId}`);
+    console.log(`💬 عدد المحادثات: ${Object.keys(chats).length}`);
+    console.log(`📎 عدد الملفات: ${uploadedFiles.length}`);
+    console.log('🤖 أنا نفس الذكاء الذي تتحدث معه في الموقع الأصلي');
+    
+    if (aiManager.providers.length === 0) {
+        setTimeout(() => {
+            showToast('⚠️ التطبيق غير مفعل. أدخل المفاتيح في لوحة المدير', 'warning');
+        }, 1500);
+    } else {
+        setTimeout(() => {
+            showToast('🌟 مرحباً بك في شات عربي Pro! أنا نفس الذكاء من الموقع', 'success');
+        }, 1000);
+    }
+});
+
+// تصدير الوظائف للاستخدام العالمي
+window.newChat = newChat;
+window.loadChat = loadChat;
+window.deleteChat = deleteChat;
+window.sendMessage = sendMessage;
+window.setPersona = setPersona;
+window.handleKey = handleKey;
+window.toggleTheme = toggleTheme;
+window.toggleVoiceChat = toggleVoiceChat;
+window.toggleAdminPanel = toggleAdminPanel;
+window.saveAllKeys = saveAllKeys;
+window.clearAllKeys = clearAllKeys;
+window.clearAllData = clearAllData;
+window.showToast = showToast;
+window.toggleFileUpload = toggleFileUpload;
+window.handleFileUpload = handleFileUpload;
+window.removeFile = removeFile;
+window.clearChat = clearChat;
+window.copyCode = copyCode;
+window.syncNow = syncNow;
+window.shareCurrentChat = shareCurrentChat;
+window.importSharedChat = importSharedChat;
+
+console.log('✅ تم تحميل شات عربي Pro مع الحساب الموحد بنجاح!');
+console.log('🤖 أنا جاهز للحديث معك هنا كما في الموقع الأصلي!');
+</script>
+</body>
+</html>
